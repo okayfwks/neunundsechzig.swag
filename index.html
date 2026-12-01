@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>neunundsechzig</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;800&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+<link rel="preload" href="3d/cameramodel.fbx" as="fetch" crossorigin>
+<link rel="preload" href="3d/groundmodel.fbx" as="fetch" crossorigin>
+<link rel="preload" href="3d/figuremodel.fbx" as="fetch" crossorigin>
+</head>
+<body data-screen="home">
+
+<canvas id="scene"></canvas>
+<div class="layer shade"></div>
+<div class="layer vignette"></div>
+<div class="layer grain"></div>
+
+<div class="ui">
+  <div class="banners" id="banners">
+    <a class="on" data-go="music" aria-label="dropkick out now"><img src="banner.jpg" alt="new music: dropkick out now"></a>
+    <div class="banner-placeholder">banner 2 · placeholder</div>
+    <div class="banner-placeholder">banner 3 · placeholder</div>
+  </div>
+
+  <div class="top">
+    <span class="corner">
+      <span id="location">main menu</span>
+      <button class="cart" data-go="cart" aria-label="cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg><span class="cart-count" id="cart-count">0</span></button>
+    </span>
+  </div>
+
+  <section class="screen" id="screen-home">
+    <h1 class="title"><img src="logo.png" alt="neunundsechzig"></h1>
+    <div class="subtitle">official 69.swag page</div>
+    <ul class="menu">
+      <li><button data-go="shop">shop<span class="hint">browse</span></button></li>
+      <li><button data-go="music">music<span class="hint">listen</span></button></li>
+      <li><button data-go="members">members<span class="hint">the crew</span></button></li>
+      <li><button data-go="about">about<span class="hint">what is this</span></button></li>
+    </ul>
+  </section>
+
+  <section class="screen" id="screen-shop">
+    <div class="shop">
+      <div class="heading">neunundsechzig</div>
+      <h2 class="page-title">shop</h2>
+      <p class="soon">coming soon</p>
+      <p class="shop-subtitle">pick a product, choose your option and check out securely via sellauth.</p>
+      <div class="grid" id="product-grid"></div>
+      <button class="back" data-go="home">back</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-product">
+    <div class="product">
+      <div class="product-media" id="product-media"></div>
+      <div class="product-info">
+        <h2 class="product-name" id="product-name"></h2>
+        <p class="product-tag" id="product-tag"></p>
+        <div class="product-price" id="product-price"></div>
+        <p class="product-description" id="product-description"></p>
+        <div class="option" id="product-colors">
+          <div class="option-heading">color<span id="product-color-name"></span></div>
+          <div class="swatches" id="product-swatches"></div>
+        </div>
+        <div class="option">
+          <div class="option-heading">size</div>
+          <div class="sizes" id="product-sizes"></div>
+        </div>
+        <div class="option">
+          <div class="option-heading">quantity</div>
+          <div class="quantity" id="product-quantity"><button data-step="-1" aria-label="less"></button><span id="product-count">1</span><button data-step="1" aria-label="more"></button></div>
+        </div>
+        <div class="product-buttons">
+          <button class="cta" id="product-add">add to cart</button>
+          <a class="ghost" id="product-buy" target="_blank" rel="noopener">buy now</a>
+        </div>
+        <ul class="details" id="product-details"></ul>
+        <p class="note">secure checkout via sellauth</p>
+        <button class="back" data-go="shop">shop</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-cart">
+    <div class="cart-page">
+      <div class="heading">neunundsechzig</div>
+      <h2 class="page-title">cart</h2>
+      <div id="cart-full">
+        <ul class="lines" id="cart-lines"></ul>
+        <div class="summary">
+          <div class="summary-row"><span>subtotal</span><b id="subtotal"></b></div>
+          <p class="summary-note">final price, taxes and fees are shown at checkout.</p>
+          <a class="cta" id="checkout" target="_blank" rel="noopener">checkout</a>
+          <p class="note">secure checkout via sellauth</p>
+        </div>
+      </div>
+      <p class="empty" id="cart-empty">your cart is empty.</p>
+      <button class="back" data-go="shop">shop</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-music">
+    <div class="player">
+      <div class="heading">music</div>
+      <div class="frame">
+        <iframe id="youtube" title="music" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <button class="play" id="play" aria-label="play"></button>
+      </div>
+      <button class="back" data-go="home">back</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-about">
+    <div class="box">
+      <div class="heading">about</div>
+      <p>sie sagt mir fick bitte meine silicon titten.</p>
+      <p>photoshop war ein joke, ich war da nicht mal hellwach.</p>
+      <button class="back" data-go="home">back</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-members">
+    <div class="crew">
+      <div class="heading">members</div>
+      <ul class="people"></ul>
+      <button class="back" data-go="home">back</button>
+    </div>
+    <div class="roster">
+      <div class="heading">avatars</div>
+      <ul class="menu"></ul>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-secret">
+    <div class="box">
+      <div class="picture" id="secret-picture">secret.png · 4:3</div>
+      <div class="controls">
+        <button class="back" data-go="home">back</button>
+        <div class="volume" id="volume">
+          <button aria-label="stumm" aria-pressed="false"></button>
+          <input type="range" min="0" max="1" step="0.01" value="0.6" aria-label="lautstärke">
+        </div>
+      </div>
+      <audio id="secret-song" loop preload="none"></audio>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-member">
+    <div class="member-info">
+      <h2><b id="member-name"></b> <span id="member-tag"></span></h2>
+      <div class="actions">
+        <button data-go="members">back</button>
+        <a id="member-open" href="#" target="_blank" rel="noopener">open</a>
+      </div>
+    </div>
+    <div class="stage">
+      <iframe id="embed" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking; autoplay" allowfullscreen></iframe>
+      <div class="loader" id="loader"><span>loading</span><div class="bar"><i></i></div></div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="bottom">
+    <div class="keys">
+      <span><button data-key="ArrowUp" aria-label="up"><kbd class="key-up"></kbd></button><button data-key="ArrowDown" aria-label="down"><kbd class="key-down"></kbd></button>select</span>
+      <button data-key="Enter"><kbd class="key-enter"></kbd>confirm</button>
+      <button data-key="Escape"><kbd>esc</kbd>back</button>
+    </div>
+    <span class="signature">neunundsechzig © <span id="year"></span><small class="credit">by cl4vr</small></span>
+  </div>
+</div>
+
+<script src="scripts/content.js"></script>
+<script src="scripts/icons.js"></script>
+<script src="scripts/dom.js"></script>
+<script src="scripts/storage.js"></script>
+<script src="scripts/toast.js"></script>
+<script src="scripts/members.js"></script>
+<script src="scripts/music.js"></script>
+<script src="scripts/secret.js"></script>
+<script src="scripts/catalog.js"></script>
+<script src="scripts/cart.js"></script>
+<script src="scripts/product.js"></script>
+<script src="scripts/shop.js"></script>
+<script src="scripts/navigation.js"></script>
+<script src="scripts/banner.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/fflate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js"></script>
+<script src="scripts/sky.js"></script>
+<script src="scripts/snow.js"></script>
+<script src="scripts/models.js"></script>
+<script src="scripts/camera.js"></script>
+<script src="scripts/scene.js"></script>
+<script src="scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+buildMembers();
+buildMusic();
+buildShop();
+bindToast();
+bindCart();
+bindProduct();
+bindVolume();
+bindMusic();
+bindMemberEmbed();
+bindNavigation();
+linkBanner();
+setInterval(rotateBanners, 5000);
+$('#year').textContent = new Date().getFullYear();
+startScene();
+show(location.hash.slice(1));
