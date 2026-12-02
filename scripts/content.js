@@ -4,6 +4,7 @@ const members = [
     links: [
       { label: 'insta', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
       { label: 'soundcloud', url: 'https://soundcloud.com/neunundsechzigswag' },
+      { label: 'youtube', url: 'https://www.youtube.com/@neunundsechzigswag' },
     ],
   },
   {
@@ -77,10 +78,10 @@ const music = { video: 'Z1olF80wB2A', banner: '' };
 const secretWord = '69.swag';
 
 const banners = [
-  { image: 'banner.jpg', text: 'new music: dropkick out now', link: '#music' },
-  { image: 'banner_2.jpg', text: 'winter: out now on soundcloud', link: '' },
-  { image: 'banner_3.jpg', text: 'darkknight by fwks and ilytrac, soon on all platforms', link: '' },
-  { image: 'banner_4.jpg', text: 'check out 69.swag on youtube', link: '' },
+  { image: 'banner.jpg', text: 'new music: dropkick out now', link: 'https://open.spotify.com/intl-de/track/7psa8qyxw91rT66mS7L5Kv?si=9e65711625094333' },
+  { image: 'banner_2.jpg', text: 'winter: out now on soundcloud', link: 'https://soundcloud.com/neunundsechzigswag' },
+  { image: 'banner_3.jpg', text: 'darkknight by fwks and ilytrac, soon on all platforms', link: 'https://de.pinterest.com/pin/950681802567085118/' },
+  { image: 'banner_4.jpg', text: 'check out 69.swag on youtube', link: 'https://www.youtube.com/@neunundsechzigswag' },
 ];
 
 const presets = {
