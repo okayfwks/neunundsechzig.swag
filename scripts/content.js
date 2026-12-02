@@ -4,7 +4,6 @@ const members = [
     links: [
       { label: 'insta', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
       { label: 'soundcloud', url: 'https://soundcloud.com/neunundsechzigswag' },
-      { label: 'youtube', url: 'https://www.youtube.com/@neunundsechzigswag' },
     ],
   },
   {
