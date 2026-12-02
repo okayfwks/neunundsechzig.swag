@@ -76,7 +76,12 @@ const music = { video: 'Z1olF80wB2A', banner: '' };
 
 const secretWord = '69.swag';
 
-const bannerLink = '';
+const banners = [
+  { image: 'banner.jpg', text: 'new music: dropkick out now', link: '#music' },
+  { image: 'banner_2.jpg', text: 'winter: out now on soundcloud', link: '' },
+  { image: 'banner_3.jpg', text: 'darkknight by fwks and ilytrac, soon on all platforms', link: '' },
+  { image: 'banner_4.jpg', text: 'check out 69.swag on youtube', link: '' },
+];
 
 const presets = {
   hoodie: { sizes: ['S', 'M', 'L', 'XL', 'XXL'], details: ['heavyweight fleece', 'oversized fit', 'unisex'] },

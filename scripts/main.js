@@ -8,7 +8,7 @@ bindVolume();
 bindMusic();
 bindMemberEmbed();
 bindNavigation();
-linkBanner();
+buildBanners();
 setInterval(rotateBanners, 5000);
 $('#year').textContent = new Date().getFullYear();
 startScene();

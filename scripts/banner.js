@@ -1,17 +1,21 @@
-function linkBanner() {
-  if (!bannerLink) return;
-  const banner = $('#banners a');
-  banner.href = bannerLink;
-  banner.target = '_blank';
-  banner.rel = 'noopener';
-  banner.removeAttribute('data-go');
+function bannerHtml(banner, index) {
+  const shown = index ? '' : ' class="on"';
+  const image = '<img src="' + escapeHtml(banner.image) + '" alt="' + escapeHtml(banner.text) + '">';
+  if (!banner.link) return '<div' + shown + '>' + image + '</div>';
+
+  const target = banner.link.startsWith('#') ? '' : ' target="_blank" rel="noopener"';
+  return '<a' + shown + ' href="' + escapeHtml(banner.link) + '"' + target + '>' + image + '</a>';
+}
+
+function buildBanners() {
+  $('#banners').innerHTML = banners.map(bannerHtml).join('');
 }
 
 function rotateBanners() {
-  const banners = $('#banners');
-  if (currentScreen !== 'home' || banners.matches(':hover')) return;
+  const strip = $('#banners');
+  if (currentScreen !== 'home' || strip.matches(':hover')) return;
 
-  const slides = [...banners.children];
+  const slides = [...strip.children];
   const shown = slides.findIndex(slide => slide.classList.contains('on'));
   slides[shown].classList.remove('on');
   slides[(shown + 1) % slides.length].classList.add('on');

@@ -135,17 +135,6 @@ body[data-screen="home"] .banners {
   opacity: 1;
   pointer-events: auto;
 }
-.banner-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--glass);
-  backdrop-filter: blur(8px);
-  font-size: 11px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
 .top {
   display: flex;
   justify-content: flex-end;
