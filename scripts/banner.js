@@ -13,7 +13,7 @@ function buildBanners() {
 
 function rotateBanners() {
   const strip = $('#banners');
-  if (currentScreen !== 'home' || strip.matches(':hover')) return;
+  if (currentScreen !== 'home' || strip.matches(':hover, :focus-within')) return;
 
   const slides = [...strip.children];
   const shown = slides.findIndex(slide => slide.classList.contains('on'));

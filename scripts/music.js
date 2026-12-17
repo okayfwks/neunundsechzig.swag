@@ -1,4 +1,7 @@
 function buildMusic() {
+  $('#tray-title').textContent = music.title;
+  $('#track-title').textContent = music.title;
+  $('#track-credit').textContent = music.credit;
   if (!music.banner) return;
   $('#screen-music .frame').insertAdjacentHTML('beforebegin', '<img class="music-banner" src="' + escapeHtml(music.banner) + '" alt="">');
 }

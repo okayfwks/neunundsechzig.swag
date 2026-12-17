@@ -45,9 +45,9 @@ function allowCheckout(event, lines) {
   toast("checkout isn't connected yet");
 }
 
-function mediaHtml(product) {
+function caseHtml(product) {
   const badge = product.badge ? `<span class="badge">${escapeHtml(product.badge)}</span>` : '';
-  return `<div class="media"><div class="placeholder">${escapeHtml(product.image || 'image')} · 4:3</div>${badge}</div>`;
+  return `<div class="case"><div class="case-band">neunundsechzig</div><div class="cover"><b>${escapeHtml(product.name)}</b>${badge}</div></div>`;
 }
 
 function loadImage(box, source) {

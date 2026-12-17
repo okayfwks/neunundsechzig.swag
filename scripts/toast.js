@@ -2,11 +2,10 @@ let toastTimer = 0;
 
 function toast(message, withCartLink = false) {
   const box = $('#toast');
-  box.innerHTML = '<span>' + escapeHtml(message) + '</span>' + (withCartLink ? '<button data-go="cart">view cart</button>' : '');
-  box.classList.toggle('ok', withCartLink);
-  box.classList.add('on');
+  box.innerHTML = '<i class="ring"></i><span>' + escapeHtml(message) + '</span>' + (withCartLink ? '<button data-go="cart">view cart</button>' : '');
+  replayAnimation(box, 'on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => box.classList.remove('on'), 2600);
+  toastTimer = setTimeout(() => box.classList.remove('on'), 3200);
 }
 
 function bindToast() {

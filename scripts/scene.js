@@ -1,4 +1,6 @@
 const fogColor = 0xa9cfe6;
+const motionRate = 144;
+const pixelRows = 405;
 const world = {};
 
 function createRenderer() {
@@ -9,12 +11,11 @@ function createRenderer() {
   }
 }
 
-function startScene() {
+async function startScene(models) {
   if (!window.THREE) return;
   const renderer = createRenderer();
   if (!renderer) return;
 
-  renderer.setPixelRatio(.5);
   renderer.setClearColor(fogColor);
   world.renderer = renderer;
   world.scene = new THREE.Scene();
@@ -35,11 +36,13 @@ function startScene() {
   cameraGoal.position = world.framing.position.clone();
   cameraGoal.target = world.framing.target.clone();
 
-  if (THREE.FBXLoader) loadModels().then(placeModels).catch(() => {});
   addEventListener('pointermove', followPointer);
   addEventListener('resize', fitView);
   fitView();
   drawFrame();
+
+  placeModels(await models);
+  renderer.render(world.scene, world.camera);
 }
 
 function placeModels([cameraModel, ground, figure]) {
@@ -77,7 +80,8 @@ function followPointer(event) {
 
 function fitView() {
   const aspect = innerWidth / innerHeight;
-  const lens = world.lens;
+  const lens = { fov: world.lens.fov, aspect: aspect < 1 ? 1 : world.lens.aspect };
+  world.renderer.setPixelRatio(1 / Math.max(2, Math.round(Math.min(innerWidth, innerHeight) / pixelRows)));
   world.renderer.setSize(innerWidth, innerHeight, false);
   world.camera.aspect = aspect;
   world.camera.fov = aspect >= lens.aspect ? lens.fov : THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(lens.fov) / 2) * lens.aspect / aspect));
@@ -88,10 +92,12 @@ function drawFrame() {
   const { camera, framing, pointer, sky } = world;
   const delta = Math.min(world.clock.getDelta(), .1);
   const time = world.clock.elapsedTime;
+  const frames = delta * motionRate;
+  const glide = world.isStill ? 1 : 1 - .975 ** frames;
   const up = new THREE.Vector3(0, 1, 0);
 
-  framing.position.lerp(cameraGoal.position, world.isStill ? 1 : .025);
-  framing.target.lerp(cameraGoal.target, world.isStill ? 1 : .025);
+  framing.position.lerp(cameraGoal.position, glide);
+  framing.target.lerp(cameraGoal.target, glide);
   const reach = framing.position.distanceTo(framing.target) * .05;
   const side = new THREE.Vector3().subVectors(framing.target, framing.position).cross(up).normalize();
   camera.position.copy(framing.position);
@@ -99,12 +105,12 @@ function drawFrame() {
   camera.position.addScaledVector(up, (-pointer.y * .8 + Math.sin(time * .3) * .15) * reach);
   camera.lookAt(framing.target);
   sky.position.copy(camera.position);
-  world.scene.fog.density += (world.fogDensity - world.scene.fog.density) * (world.isStill ? 1 : .03);
+  world.scene.fog.density += (world.fogDensity - world.scene.fog.density) * glide;
 
   if (!world.isStill) {
     sky.material.uniforms.time.value = time;
     if (world.mixer) world.mixer.update(delta);
-    fallSnow(world.snow, time);
+    fallSnow(world.snow, time, frames);
     world.glow.intensity = 1.2 + Math.sin(time * 1.7) * .2;
   }
 

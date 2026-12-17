@@ -12,8 +12,8 @@ function fillProduct(product) {
   chosenQuantity = 1;
 
   const media = $('#product-media');
-  media.innerHTML = mediaHtml(product);
-  loadImage(media.firstElementChild, product.image);
+  media.innerHTML = caseHtml(product);
+  loadImage(media.querySelector('.cover'), product.image);
   $('#product-name').textContent = product.name;
   $('#product-tag').textContent = product.tag || '';
   $('#product-description').textContent = product.description || '';
@@ -31,7 +31,6 @@ function openProduct(slug) {
 
   if (shownProduct !== product) fillProduct(product);
   showChoice();
-  $('#location').textContent = product.name;
   return true;
 }
 
@@ -53,7 +52,7 @@ function showChoice() {
     button.setAttribute('aria-pressed', String(isChosen));
   });
   $('#product-count').textContent = chosenQuantity;
-  $('#product-add').textContent = chosenSize ? 'add to cart · ' + formatMoney(shownProduct.price * chosenQuantity) : 'select a size';
+  $('#product-add').textContent = chosenSize ? 'add to cart for ' + formatMoney(shownProduct.price * chosenQuantity) : 'select a size';
   $('#product-buy').href = checkoutUrl([chosenLine()]);
 }
 

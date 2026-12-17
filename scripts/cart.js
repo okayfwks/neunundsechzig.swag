@@ -24,20 +24,21 @@ function addToCart(choice) {
   saveCart();
   replayAnimation($('.cart'), 'bump');
   toast('added to cart', true);
+  playSound('unlock');
 }
 
 function lineHtml(line, index) {
   const product = findProduct(line.slug);
-  const variant = [line.color, line.size].filter(Boolean).map(escapeHtml).join(' · ');
+  const variant = [line.color, line.size].filter(Boolean).map(escapeHtml).join(', ');
   return `<li class="line" data-index="${index}">
     <div class="thumb"></div>
     <div class="line-info">
       <div class="line-name">${escapeHtml(product.name)}</div>
-      <div class="line-variant">${variant} · ${formatMoney(product.price)}</div>
+      <div class="line-variant">${variant}</div>
     </div>
-    <div class="quantity"><button data-step="-1" aria-label="less"></button><span>${line.quantity}</span><button data-step="1" aria-label="more"></button></div>
+    <div class="quantity"><button data-step="-1" aria-label="less">−</button><span>${line.quantity}</span><button data-step="1" aria-label="more">+</button></div>
     <div class="line-price">${formatMoney(product.price * line.quantity)}</div>
-    <button class="remove" aria-label="remove"></button>
+    <button class="remove">remove</button>
   </li>`;
 }
 
@@ -46,7 +47,6 @@ function renderCart() {
   const total = cart.reduce((sum, line) => sum + findProduct(line.slug).price * line.quantity, 0);
 
   $('#cart-count').textContent = count;
-  $('.cart').classList.toggle('filled', count > 0);
   $('#cart-lines').innerHTML = cart.map(lineHtml).join('');
   $$('#cart-lines .thumb').forEach((thumb, index) => loadImage(thumb, findProduct(cart[index].slug).image));
   $('#subtotal').textContent = formatMoney(total);

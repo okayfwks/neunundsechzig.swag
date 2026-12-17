@@ -1,22 +1,31 @@
-const backTo = { home: null, shop: 'home', product: 'shop', cart: 'shop', music: 'home', members: 'home', about: 'home', secret: 'home', member: 'members' };
-const screenLabels = { home: 'main menu', shop: 'shop', cart: 'cart', music: 'music', members: 'members', about: 'about', secret: '???' };
+const blades = ['home', 'shop', 'music', 'members', 'about'];
+const parentOf = { product: 'shop', cart: 'shop', member: 'members', secret: 'home' };
+const panelTitles = { home: 'official 69.swag page', secret: '???', cart: 'cart' };
+const keyCommands = { ArrowUp: 'up', w: 'up', ArrowDown: 'down', s: 'down', ArrowLeft: 'left', ArrowRight: 'right', Escape: 'back' };
+const commands = {
+  up: () => moveFocus(0, -1),
+  down: () => moveFocus(0, 1),
+  left: () => moveFocus(-1, 0) || turnBlade(-1),
+  right: () => moveFocus(1, 0) || turnBlade(1),
+  previous: () => turnBlade(-1),
+  next: () => turnBlade(1),
+  select: () => document.activeElement.click(),
+  back: goBack,
+  cart: openCart,
+  sound: toggleSound,
+};
 
 let currentScreen = 'home';
 let typedKeys = '';
+let resizeTimer = 0;
 
-function menuButtons() {
-  return $$('#screen-' + currentScreen + ' .menu button');
-}
-
-function selectButton(button) {
-  menuButtons().forEach(candidate => candidate.classList.toggle('selected', candidate === button));
-}
+const bladeOf = screen => parentOf[screen] || screen;
 
 function screenFor(route) {
   if (route.startsWith('m/')) return openMember(route.slice(2)) ? 'member' : 'members';
   if (route.startsWith('p/')) return openProduct(route.slice(2)) ? 'product' : 'shop';
   if (openMember(route)) return 'member';
-  if (Object.keys(backTo).includes(route)) return route;
+  if (blades.includes(route) || route === 'cart' || route === 'secret') return route;
   return 'home';
 }
 
@@ -26,69 +35,96 @@ function routeOf(screen) {
   return screen;
 }
 
+function openBlade(blade) {
+  const open = blades.indexOf(blade);
+  document.body.style.setProperty('--open', open);
+  $$('.edge').forEach((edge, index) => {
+    edge.classList.toggle('open', index === open);
+    edge.classList.toggle('passed', index <= open);
+    edge.setAttribute('aria-current', String(index === open));
+  });
+  $$('.panel').forEach((panel, index) => {
+    panel.classList.toggle('open', index === open);
+    panel.classList.toggle('passed', index < open);
+    panel.inert = index !== open;
+  });
+}
+
 function show(route) {
   const screen = screenFor(route);
+  const panel = $('#panel-' + bladeOf(screen));
 
   if (currentScreen === 'music' && screen !== 'music') pauseMusic();
   if (screen === 'music') loadMusic();
   if (currentScreen === 'secret' && screen !== 'secret') leaveSecret();
   if (screen === 'secret' && currentScreen !== 'secret') enterSecret();
+  if (bladeOf(screen) !== bladeOf(currentScreen)) playSound('blade');
 
   typedKeys = '';
   currentScreen = screen;
   document.body.dataset.screen = screen;
-  $$('.screen').forEach(section => section.classList.toggle('on', section.id === 'screen-' + screen));
-  if (screenLabels[screen]) $('#location').textContent = screenLabels[screen];
+  panel.querySelectorAll('.screen').forEach(section => section.classList.toggle('on', section.id === 'screen-' + screen));
+  panel.querySelector('.panel-title').textContent = panelTitles[screen] || bladeOf(screen);
+  openBlade(bladeOf(screen));
+  (screen === 'home' ? $('#screen-home .menu button') : panel).focus({ preventScroll: true });
 
-  const buttons = menuButtons();
-  if (buttons.length) selectButton(buttons[0]);
-
+  const here = location.hash.slice(1);
   const hash = routeOf(screen);
-  if (location.hash.slice(1) !== hash) history.replaceState(null, '', '#' + hash);
+  if (here !== hash) history[here === route ? 'replaceState' : 'pushState'](null, '', '#' + hash);
   moveCamera(screen);
 }
 
+function turnBlade(step) {
+  const next = blades[blades.indexOf(bladeOf(currentScreen)) + step];
+  if (next) show(next);
+}
+
+function goBack() {
+  if (currentScreen === 'home') return;
+  playSound('back');
+  show(parentOf[currentScreen] || 'home');
+}
+
+function openCart() {
+  if (bladeOf(currentScreen) !== 'shop' || currentScreen === 'cart') return;
+  playSound('open');
+  show('cart');
+}
+
 function pressKey(event) {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
   if (currentScreen === 'home' && event.key.length === 1) {
     typedKeys = (typedKeys + event.key.toLowerCase()).slice(-secretWord.length);
-    if (typedKeys === secretWord) return show('secret');
-  }
-  if (event.key === 'Escape') {
-    if (backTo[currentScreen]) show(backTo[currentScreen]);
-    return;
+    if (typedKeys === secretWord) {
+      toast('achievement unlocked');
+      playSound('unlock');
+      return show('secret');
+    }
   }
 
-  const buttons = menuButtons();
-  if (!buttons.length) return;
-  const index = buttons.findIndex(button => button.classList.contains('selected'));
-
-  if (event.key === 'ArrowDown' || event.key === 's') {
-    event.preventDefault();
-    selectButton(buttons[(index + 1) % buttons.length]);
-  }
-  if (event.key === 'ArrowUp' || event.key === 'w') {
-    event.preventDefault();
-    selectButton(buttons[(index - 1 + buttons.length) % buttons.length]);
-  }
-  if (event.key === 'Enter' && index > -1) {
-    event.preventDefault();
-    buttons[index].click();
-  }
+  const command = keyCommands[event.key];
+  if (!command || (command !== 'back' && event.target.matches('input'))) return;
+  event.preventDefault();
+  commands[command]();
 }
 
 function followLink(event) {
   const link = event.target.closest('[data-go]');
-  if (link) show(link.dataset.go);
+  if (!link) return;
+  if (bladeOf(currentScreen) === link.dataset.go || link.dataset.go.includes('/')) playSound('open');
+  show(link.dataset.go);
 }
 
-function pressKeyButton(event) {
-  const button = event.target.closest('[data-key]');
-  if (button) document.dispatchEvent(new KeyboardEvent('keydown', { key: button.dataset.key, bubbles: true }));
+function pressLegend(event) {
+  const button = event.target.closest('[data-command]');
+  if (button) commands[button.dataset.command]();
 }
 
 function hoverMenu(event) {
   const button = event.target.closest('.menu button');
-  if (button) selectButton(button);
+  if (!button || button === document.activeElement) return;
+  button.focus({ preventScroll: true });
+  playSound('tick');
 }
 
 function followHash() {
@@ -96,10 +132,17 @@ function followHash() {
   if (hash !== routeOf(currentScreen)) show(hash);
 }
 
+function holdBlades() {
+  document.body.classList.add('resizing');
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => document.body.classList.remove('resizing'), 150);
+}
+
 function bindNavigation() {
   document.addEventListener('click', followLink);
-  document.addEventListener('click', pressKeyButton);
+  document.addEventListener('click', pressLegend);
   document.addEventListener('mouseover', hoverMenu);
   document.addEventListener('keydown', pressKey);
   window.addEventListener('hashchange', followHash);
+  window.addEventListener('resize', holdBlades);
 }

@@ -1,4 +1,4 @@
-function loadModels() {
+async function loadModels() {
   const loader = new THREE.FBXLoader();
   const load = path => new Promise((resolve, reject) => loader.load(path, resolve, undefined, reject));
   return Promise.all([load('3d/cameramodel.fbx'), load('3d/groundmodel.fbx'), load('3d/figuremodel.fbx')]);

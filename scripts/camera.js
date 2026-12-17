@@ -44,7 +44,7 @@ function skyAbove(shot, height) {
 }
 
 function frameShots(rig) {
-  cameraShots.home = shotAround(rig, 0, 1, 0);
+  cameraShots.home = shotAround(rig, 0, 1.12, 0, -5);
   cameraShots.shop = shotAround(rig, -22, .92, 0);
   cameraShots.music = shotAround(rig, 28, 1, .15);
   cameraShots.about = shotAround(rig, -14, 1.12, .3);

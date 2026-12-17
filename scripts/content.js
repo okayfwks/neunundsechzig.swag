@@ -1,6 +1,7 @@
 const members = [
   {
     name: 'neunundsechzig.swag',
+    picture: 'avatars/neunundsechzig.jpg',
     links: [
       { label: 'insta', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
       { label: 'soundcloud', url: 'https://soundcloud.com/neunundsechzigswag' },
@@ -8,6 +9,7 @@ const members = [
   },
   {
     name: 'okayfwks',
+    picture: 'avatars/okayfwks.jpg',
     tag: '360°',
     embed: 'https://360sona.com/w/k_P0fZ8cOc544CD4wWLE',
     links: [
@@ -20,6 +22,7 @@ const members = [
   },
   {
     name: 'ilytrac',
+    picture: 'avatars/ilytrac.jpg',
     tag: '360°',
     embed: 'https://360sona.com/w/k_ejr20PN5AVcooSVJzbw',
     links: [
@@ -32,6 +35,7 @@ const members = [
   },
   {
     name: 'ano',
+    picture: 'avatars/ano.jpg',
     links: [
       { label: 'insta', url: 'https://www.instagram.com/anonymslli/' },
       { label: 'tiktok', url: 'https://www.tiktok.com/@anonymslli' },
@@ -42,6 +46,7 @@ const members = [
   },
   {
     name: '1kyu',
+    picture: 'avatars/1kyu.jpg',
     links: [
       { label: 'insta', url: 'https://www.instagram.com/insekyu/' },
       { label: 'tiktok', url: 'https://www.tiktok.com/@pperobug' },
@@ -52,6 +57,7 @@ const members = [
   },
   {
     name: 'cl4vr',
+    picture: 'avatars/cl4vr.jpg',
     links: [
       { label: 'insta', url: 'https://www.instagram.com/justcl4vr/' },
       { label: 'tiktok', url: 'https://www.tiktok.com/@cl4vrmusic' },
@@ -62,6 +68,7 @@ const members = [
   },
   {
     name: 'vice',
+    picture: 'avatars/vice.jpg',
     links: [
       { label: 'insta', url: 'https://www.instagram.com/v1_c33/' },
       { label: 'tiktok', url: 'https://www.tiktok.com/@vice03575' },
@@ -72,15 +79,15 @@ const members = [
   },
 ];
 
-const music = { video: 'Z1olF80wB2A', banner: '' };
+const music = { video: 'Z1olF80wB2A', title: 'lootdrop (baby gl0ck)', credit: 'ilytrac feat. vee, fwks, ano, y.mike, danny2k', banner: '' };
 
 const secretWord = '69.swag';
 
 const banners = [
-  { image: 'banner.jpg', text: 'new music: dropkick out now', link: 'https://open.spotify.com/intl-de/track/7psa8qyxw91rT66mS7L5Kv?si=9e65711625094333' },
-  { image: 'banner_2.jpg', text: 'downbad: out now on yt', link: 'https://www.youtube.com/watch?v=bd2BVd429-A' },
-  { image: 'banner_3.jpg', text: 'darkknight by fwks and ilytrac, soon on all platforms', link: 'https://de.pinterest.com/pin/950681802567085118/' },
-  { image: 'banner_4.jpg', text: 'check out 69.swag on youtube', link: 'https://www.youtube.com/@neunundsechzigswag' },
+  { image: 'banner.jpg', text: 'new music: dropkick out now', link: '#music' },
+  { image: 'banner_2.jpg', text: 'winter: out now on soundcloud', link: '' },
+  { image: 'banner_3.jpg', text: 'darkknight by fwks and ilytrac, soon on all platforms', link: '' },
+  { image: 'banner_4.jpg', text: 'check out 69.swag on youtube', link: '' },
 ];
 
 const presets = {

@@ -1,6 +1,8 @@
 buildMembers();
 buildMusic();
 buildShop();
+buildBanners();
+showSound();
 bindToast();
 bindCart();
 bindProduct();
@@ -8,8 +10,11 @@ bindVolume();
 bindMusic();
 bindMemberEmbed();
 bindNavigation();
-buildBanners();
+bindPad();
 setInterval(rotateBanners, 5000);
-$('#year').textContent = new Date().getFullYear();
-startScene();
-show(location.hash.slice(1));
+$$('.year').forEach(year => year.textContent = new Date().getFullYear());
+const models = loadModels();
+boot([document.fonts.load('16px Armata'), loadPictures(), models, startScene(models)]).then(() => {
+  document.body.classList.remove('booting');
+  show(location.hash.slice(1));
+});

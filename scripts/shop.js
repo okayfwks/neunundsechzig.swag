@@ -1,10 +1,7 @@
 function cardHtml(product) {
   const dots = colorsOf(product).map(color => `<i style="--swatch:${escapeHtml(color.hex)}" title="${escapeHtml(color.name)}"></i>`).join('');
-  return mediaHtml(product) + `<div class="card-body">
-    <div class="card-name">${escapeHtml(product.name)}</div>
-    <div class="card-tag">${escapeHtml(product.tag || '')}</div>
-    <div class="card-footer"><span class="price-line"><span class="price">${formatMoney(product.price)}</span><span class="dots">${dots}</span></span><span class="card-link">view</span></div>
-  </div>`;
+  return caseHtml(product) + `<div class="card-name">${escapeHtml(product.name)}</div>
+    <div class="card-footer"><span>${formatMoney(product.price)}</span><span class="dots">${dots}</span></div>`;
 }
 
 function buildShop() {
@@ -16,6 +13,6 @@ function buildShop() {
     card.dataset.go = 'p/' + product.slug;
     card.innerHTML = cardHtml(product);
     grid.appendChild(card);
-    loadImage(card.firstElementChild, product.image);
+    loadImage(card.querySelector('.cover'), product.image);
   }
 }

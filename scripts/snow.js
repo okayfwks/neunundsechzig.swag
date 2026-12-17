@@ -24,10 +24,11 @@ function spreadSnow(snow, center, height, groundY) {
   snow.visible = true;
 }
 
-function fallSnow(snow, time) {
+function fallSnow(snow, time, frames) {
   if (!snow.visible) return;
 
-  const { floor, ceiling, speed } = snow.userData;
+  const { floor, ceiling } = snow.userData;
+  const speed = snow.userData.speed * frames;
   const positions = snow.geometry.attributes.position.array;
   for (let index = 0; index < positions.length; index += 3) {
     positions[index] += Math.sin(time * .8 + index) * speed * .4;
