@@ -47,11 +47,13 @@ const members = [
   {
     name: '1kyu',
     picture: 'avatars/1kyu.jpg',
+    tag: '360°',
+    embed: 'https://360sona.com/w/k_gyG2kK6iWlrMc2iQ6as',
     links: [
       { label: 'insta', url: 'https://www.instagram.com/insekyu/' },
       { label: 'tiktok', url: 'https://www.tiktok.com/@pperobug' },
       { label: 'soundcloud', url: 'https://soundcloud.com/iinsekyu' },
-      { label: 'spotify', url: 'https://open.spotify.com/intl-de/artist/1A0eAfPccJnVoVTrLKgmSe?si=By3jRZInS-Ord2c60HyQjg' },
+      { label: 'spotify', url: 'https://open.spotify.com/intl-de/artist/5LVxSLIngjHzjjVLr3wHRw?si=STYYbIksRYm5PA5CQgEcQQ' },
       { label: 'youtube', url: 'https://www.youtube.com/@nnerdtactics' },
     ],
   },

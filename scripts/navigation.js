@@ -9,7 +9,7 @@ const commands = {
   right: () => moveFocus(1, 0) || turnBlade(1),
   previous: () => turnBlade(-1),
   next: () => turnBlade(1),
-  select: () => document.activeElement.click(),
+  select: choose,
   back: goBack,
   cart: openCart,
   sound: toggleSound,
@@ -83,6 +83,13 @@ function goBack() {
   if (currentScreen === 'home') return;
   playSound('back');
   show(parentOf[currentScreen] || 'home');
+}
+
+function choose() {
+  const focused = document.activeElement;
+  if (!focused.matches('a[href], button, input')) return moveFocus(0, 1);
+  if (focused.target === '_blank') return location.assign(focused.href);
+  focused.click();
 }
 
 function openCart() {

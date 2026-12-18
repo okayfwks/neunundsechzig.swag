@@ -10,27 +10,30 @@ function commandsOn(controller) {
   if (across > .6) pressed.push('right');
   if (down < -.6) pressed.push('up');
   if (down > .6) pressed.push('down');
-  return new Set(pressed);
+  return pressed;
 }
 
 function readPad() {
-  const controller = [...navigator.getGamepads()].find(Boolean);
-  if (!controller) {
+  const controllers = [...navigator.getGamepads()].filter(Boolean);
+  if (!controllers.length) {
     isPadRunning = false;
     return;
   }
 
-  const pressed = commandsOn(controller);
+  const pressed = new Set(controllers.flatMap(commandsOn));
   const fresh = [...pressed].filter(command => !heldCommands.has(command));
   heldCommands = pressed;
   fresh.forEach(command => commands[command]());
   requestAnimationFrame(readPad);
 }
 
+function startPad() {
+  if (isPadRunning) return;
+  isPadRunning = true;
+  readPad();
+}
+
 function bindPad() {
-  addEventListener('gamepadconnected', () => {
-    if (isPadRunning) return;
-    isPadRunning = true;
-    readPad();
-  });
+  addEventListener('gamepadconnected', startPad);
+  if ([...navigator.getGamepads()].some(Boolean)) startPad();
 }
